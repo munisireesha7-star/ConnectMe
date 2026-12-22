@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectMe - Social Media</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h1>ConnectMe</h1>
+        <nav>
+            <button onclick="showSection('home')">Home</button>
+            <button onclick="showSection('explore')">Explore</button>
+            <button onclick="showSection('messages')">Messages</button>
+            <button onclick="showSection('profile')">Profile</button>
+            <button id="logoutBtn" onclick="logout()" hidden>Logout</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="authSection" class="auth-container">
+            <div class="auth-card">
+                <h2>Welcome to ConnectMe</h2>
+                <p>Connect with people and share your moments.</p>
+
+                <div id="loginForm">
+    <h3>Login</h3>
+    <input id="loginEmail" type="email" placeholder="Email">
+    <input id="loginPassword" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+
+    <p><a href="#" onclick="showForgotPassword(); return false;">Forgot Password?</a></p>
+
+    <p>New here? <a href="#" onclick="toggleAuth('register')">Create an account</a></p>
+</div>
+
+<div id="forgotPasswordForm" hidden>
+    <h3>Forgot Password</h3>
+    <input id="resetEmail" type="email" placeholder="Enter your email">
+    <button onclick="sendResetOTP()">Send OTP</button>
+    <input id="resetOTP" type="text" placeholder="Enter 6-digit OTP">
+    <input id="newPassword" type="password" placeholder="New password (minimum 8 characters)">
+    <button onclick="resetPassword()">Reset Password</button>
+    <p><a href="#" onclick="showLogin(); return false;">Back to Login</a></p>
+</div>
+                <div id="registerForm" hidden>
+                    <h3>Create Account</h3>
+                    <input id="registerName" type="text" placeholder="Full Name">
+                    <input id="registerUsername" type="text" placeholder="Username">
+                    <input id="registerEmail" type="email" placeholder="Email">
+                    <input id="registerPassword" type="password" placeholder="Password">
+                    <button onclick="register()">Register</button>
+                    <p>Already registered? <a href="#" onclick="toggleAuth('login')">Login</a></p>
+                </div>
+
+                <p id="authMessage"></p>
+            </div>
+        </section>
+
+        <section id="appSection" hidden>
+            <section id="homeSection" class="content-section">
+                <h2>Home Feed</h2>
+                <div class="create-post">
+                    <textarea id="postContent" placeholder="What's on your mind?"></textarea>
+                    <button onclick="createPost()">Share Post</button>
+                </div>
+                <div id="feed"></div>
+            </section>
+
+            <section id="exploreSection" class="content-section" hidden>
+                <h2>Explore People</h2>
+                <div id="usersList"></div>
+            </section>
+
+            <section id="messagesSection" class="content-section" hidden>
+                <h2>Messages</h2>
+                <div class="messages-layout">
+                    <div id="chatsList"></div>
+                    <div class="chat-panel">
+                        <h3 id="chatTitle">Choose a conversation</h3>
+                        <div id="chatMessages"></div>
+                        <div class="message-input">
+                            <input id="messageText" placeholder="Write a message..." disabled>
+                            <button id="sendMessageBtn" onclick="sendMessage()" disabled>Send</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="profileSection" class="content-section" hidden>
+                <h2>My Profile</h2>
+                <div class="profile-card">
+                    <h3 id="profileName"></h3>
+                    <p id="profileUsername"></p>
+                    <p id="profileBio"></p>
+                    <textarea id="bioInput" placeholder="Write your bio"></textarea>
+                    <button onclick="updateProfile()">Update Profile</button>
+                    <p id="profileMessage"></p>
+                </div>
+                <h3>My Posts</h3>
+                <div id="myPosts"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
